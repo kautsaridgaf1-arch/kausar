@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portofolio Al-Kautsar</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef1fb;--card:#ffffff;--text:#1b2150;--soft:#525a86;--lamp:#f2a900;--glow:rgba(255,190,40,.45);--line:#d5daf0}
+@media (prefers-color-scheme:dark){:root:not(.terang){color-scheme:dark;--bg:#0d1033;--card:#171b47;--text:#f3f4ff;--soft:#b5baea;--lamp:#ffc83d;--glow:rgba(255,200,61,.35);--line:#2b3070}}
+:root.gelap{color-scheme:dark;--bg:#0d1033;--card:#171b47;--text:#f3f4ff;--soft:#b5baea;--lamp:#ffc83d;--glow:rgba(255,200,61,.35);--line:#2b3070}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Sora,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;transition:background .4s,color .4s}
+#cahaya{position:fixed;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none;transform:translate(-50%,-50%);left:50%;top:30%;z-index:-1}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;max-width:1000px;margin:auto;padding:14px 20px}
+nav a{color:var(--text);text-decoration:none;margin-right:14px;font-size:.9rem}
+button,.tombol{font:600 .9rem Sora,sans-serif;background:var(--lamp);color:#1b2150;border:0;border-radius:30px;padding:10px 20px;cursor:pointer;text-decoration:none;display:inline-block}
+a:focus-visible,button:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.lampu{display:flex;justify-content:space-around;height:190px;overflow:hidden}
+.gantung{transform-origin:top center;animation:ayun 3.5s ease-in-out infinite alternate;display:flex;flex-direction:column;align-items:center}
+.gantung i{width:2px;height:var(--t);background:var(--soft)}
+.gantung b{width:54px;height:28px;background:var(--text);border-radius:30px 30px 4px 4px}
+.gantung s{width:24px;height:14px;background:var(--lamp);border-radius:0 0 20px 20px;box-shadow:0 8px 40px 16px var(--glow);animation:kedip 2.5s ease-in-out infinite alternate}
+@keyframes ayun{from{transform:rotate(9deg)}to{transform:rotate(-9deg)}}
+@keyframes kedip{to{box-shadow:0 12px 60px 28px var(--glow)}}
+.mati s{background:var(--line);box-shadow:none;animation:none}
+main{max-width:1000px;margin:auto;padding:0 20px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap-reverse;padding:40px 0 70px}
+.hero>div:first-child{flex:1 1 320px}
+h1{font-size:clamp(2.4rem,8vw,4.4rem);line-height:1.1;font-weight:800;margin-bottom:12px}
+#ketik{color:var(--soft);min-height:3.4em;margin-bottom:20px}
+.foto{width:min(280px,70vw);aspect-ratio:1;margin:auto;border-radius:50%;padding:7px;background:conic-gradient(var(--lamp),transparent,var(--lamp),transparent,var(--lamp));position:relative}
+.foto::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 60px var(--glow)}
+.foto div{width:100%;height:100%;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:4rem;font-weight:800;overflow:hidden;position:relative}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{font-size:1.7rem;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.kartu{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.kartu:hover{box-shadow:0 0 30px var(--glow)}
+.kartu p{color:var(--soft);font-size:.93rem}
+footer{text-align:center;padding:30px;color:var(--soft);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="cahaya"></div>
+<nav>
+  <div><a href="#tentang">Tentang</a><a href="#pendidikan">Pendidikan</a><a href="#keahlian">Keahlian</a><a href="#proyek">Proyek</a><a href="#kontak">Kontak</a></div>
+  <button id="saklar">Ganti mode terang/gelap</button>
+</nav>
+<div class="lampu" id="lampu" aria-hidden="true"></div>
+<main>
+  <div class="hero">
+    <div>
+      <h1>Al-Kautsar</h1>
+      <p id="ketik"></p>
+      <a class="tombol" href="#kontak">Hubungi saya</a>
+    </div>
+    <div class="foto"><div>AK<img src="foto.jpg" alt="Foto Al-Kautsar" onerror="this.remove()"></div></div>
+  </div>
+  <section id="tentang">
+    <h2>Tentang saya</h2>
+    <p>Saya Al-Kautsar, mahasiswa jurusan Ilmu Komputer di Institut Ilmu Kesehatan Nurdin Abdurrahman. Saya senang belajar teknologi dan membuat website.</p>
+  </section>
+  <section id="pendidikan">
+    <h2>Pendidikan</h2>
+    <div class="grid">
+      <div class="kartu"><h3>Institut Ilmu Kesehatan Nurdin Abdurrahman</h3><p>Jurusan Ilmu Komputer (sekarang)</p></div>
+      <div class="kartu"><h3>MAN 1 Pidie</h3><p>Sekolah sebelum kuliah</p></div>
+    </div>
+  </section>
+  <section id="keahlian">
+    <h2>Keahlian yang sedang dipelajari</h2>
+    <div class="grid"><div class="kartu"><h3>HTML</h3><p>Menyusun struktur dan isi halaman web.</p></div><div class="kartu"><h3>CSS</h3><p>Mengatur warna, tata letak, animasi, dan tampilan di HP.</p></div><div class="kartu"><h3>JavaScript</h3><p>Membuat halaman bisa merespons klik dan sentuhan.</p></div><div class="kartu"><h3>GitHub</h3><p>Menyimpan kode dan menayangkan website.</p></div></div>
+  </section>
+  <section id="proyek">
+    <h2>Proyek</h2>
+    <div class="grid"><div class="kartu"><h3>Website portofolio</h3><p>Halaman ini: lampu bergerak, mode terang dan gelap, serta tampilan untuk HP dan laptop.</p></div><div class="kartu"><h3>Proyek berikutnya: daftar tugas</h3><p>Rencana aplikasi sederhana untuk mencatat tugas kuliah.</p></div><div class="kartu"><h3>Proyek berikutnya: kalkulator</h3><p>Rencana latihan logika dengan JavaScript.</p></div></div>
+  </section>
+  <section id="tujuan">
+    <h2>Tujuan saya</h2>
+    <div class="grid"><div class="kartu"><h3>Tahun ini</h3><p>Menguatkan dasar pemrograman.</p></div><div class="kartu"><h3>Selama kuliah</h3><p>Membuat lebih banyak proyek untuk mengisi portofolio.</p></div><div class="kartu"><h3>Setelah lulus</h3><p>Berkarya di bidang teknologi.</p></div></div>
+  </section>
+  <section id="kontak">
+    <h2>Kontak</h2>
+    <p style="margin-bottom:14px;overflow-wrap:anywhere">kautsaralkautsar50@gmail.com</p>
+    <a class="tombol" href="mailto:kautsaralkautsar50@gmail.com">Kirim email</a>
+  </section>
+</main>
+<footer>&copy; <span id="tahun"></span> Al-Kautsar</footer>
+<script>
+const $ = id => document.getElementById(id);
+
+// Lampu gantung
+[60,110,40,90,55].forEach((tinggi, i) => {
+  const l = document.createElement('div');
+  l.className = 'gantung';
+  l.style.animationDelay = -i * 0.8 + 's';
+  l.innerHTML = `<i style="--t:${tinggi}px"></i><b></b><s></s>`;
+  l.onclick = () => l.classList.toggle('mati'); // klik lampu untuk mematikan
+  $('lampu').appendChild(l);
+});
+
+// Cahaya mengikuti kursor atau sentuhan
+addEventListener('pointermove', e => {
+  $('cahaya').style.left = e.clientX + 'px';
+  $('cahaya').style.top = e.clientY + 'px';
+});
+
+// Saklar terang/gelap
+$('saklar').onclick = () => {
+  const r = document.documentElement;
+  const gelap = r.classList.contains('gelap') ||
+    (!r.classList.contains('terang') && matchMedia('(prefers-color-scheme: dark)').matches);
+  r.className = gelap ? 'terang' : 'gelap';
+};
+
+// Efek mengetik
+const teks = ['Mahasiswa Ilmu Komputer', 'Alumni MAN 1 Pidie', 'Sedang belajar membuat website'];
+let n = 0, h = 0, hapus = false;
+(function ketik() {
+  h += hapus ? -1 : 1;
+  $('ketik').textContent = teks[n].slice(0, h) + '|';
+  let jeda = hapus ? 40 : 80;
+  if (!hapus && h === teks[n].length) { hapus = true; jeda = 1500; }
+  else if (hapus && h === 0) { hapus = false; n = (n + 1) % teks.length; }
+  setTimeout(ketik, jeda);
+})();
+
+$('tahun').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
